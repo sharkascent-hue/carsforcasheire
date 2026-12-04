@@ -89,8 +89,7 @@ def head(title, desc, extra=''):
 
 def header():
     links = '\n'.join(f'      <a href="{u}">{t}</a>' for u, t in NAV)
-    return f'''<div class="flag" aria-hidden="true"></div>
-<div class="top">
+    return f'''<div class="top">
   <div class="wrap">
     <span><svg><use href="#i-pin"/></svg>Buying cars in all 26 counties</span>
     <span class="hide-s"><svg><use href="#i-clock"/></svg>Open 7 days a week</span>
@@ -109,6 +108,7 @@ def header():
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
+  <div class="nav-flag" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 '''
 
