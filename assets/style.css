@@ -495,3 +495,6 @@ html.hold header *,html.hold header *::after,html.hold main *,html.hold main *::
 @keyframes spDrive{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
 @media (max-width:640px){.sp-car{width:64px}.sp-in{gap:40px}.sp-tag{font-size:11px;letter-spacing:2.5px}}
+/* AlmLab credit: its own centred row under the copyright, same size on every AlmLab site */
+.f-bottom .wrap .credit{flex-basis:100%;width:100%;justify-content:center;align-self:center;opacity:1}
+.f-bottom .wrap .credit img{height:52px}
