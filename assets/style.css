@@ -468,20 +468,23 @@ footer a:hover{color:var(--acc)}
 /* ===== Intro screen, shown once per visit before the site opens =====
    html.splash is set by a tiny script in <head>; without it (no JS, reduced motion, already seen) none of this shows. */
 :root{--intro:0s}
-html.splash{--intro:2.45s}
 html.lock,html.lock body{overflow:hidden}
 #splash{display:none}
 html.splash #splash{display:grid;place-items:center;position:fixed;inset:0;z-index:999;cursor:pointer;
   background:radial-gradient(600px 360px at 50% 45%,rgba(31,209,63,.22),transparent 70%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.02) 46px 92px),#050a06;
   animation:splashOut .75s cubic-bezier(.7,0,.25,1) 2.1s forwards}
+/* nothing in the intro moves until the logo is ready (html.go); the page waits for the intro (html.hold) */
+html.splash:not(.go) #splash,html.splash:not(.go) #splash *,html.splash:not(.go) #splash *::after{animation-play-state:paused!important}
+html.hold header *,html.hold header *::after,html.hold main *,html.hold main *::after{animation-play-state:paused!important}
 #splash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#169b62 0 33.33%,#fff 33.33% 66.66%,var(--orange) 66.66%)}
 .sp-in{width:min(620px,84vw);display:grid;justify-items:center;gap:50px}
 .sp-logo{position:relative;width:100%;animation:spLogo 1s cubic-bezier(.2,.9,.3,1.15) .1s both}
 .sp-logo img{width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(31,209,63,.45));animation:spGlow 1.4s ease-in-out .9s both}
 .sp-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) 120% 0/300% 100% no-repeat;-webkit-mask:url(/logo.png) center/100% 100% no-repeat;mask:url(/logo.png) center/100% 100% no-repeat;animation:spSweep 1s ease-in-out 1s both}
-.sp-road{position:relative;width:78%;height:8px;border-radius:99px;background:rgba(255,255,255,.08)}
+.sp-road{position:relative;width:78%;height:8px;border-radius:99px;background:rgba(255,255,255,.08);animation:spLogo .6s ease .2s both}
 .sp-bar{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#169b62 0 33.33%,#fff 33.33% 66.66%,var(--orange) 66.66%);clip-path:inset(0 100% 0 0 round 99px);animation:spFill 1.5s cubic-bezier(.6,0,.3,1) .35s forwards}
-.sp-car{position:absolute;left:0;bottom:10px;width:86px;transform:translateX(-50%);animation:spDrive 1.5s cubic-bezier(.6,0,.3,1) .35s forwards}
+.sp-track{position:absolute;left:0;right:0;bottom:10px;height:0;animation:spDrive 1.5s cubic-bezier(.6,0,.3,1) .35s both;will-change:transform}
+.sp-car{position:absolute;left:0;bottom:0;width:86px;transform:translateX(-50%)}
 .sp-car svg{width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(31,209,63,.5))}
 .sp-car .wheel{animation:spin .5s linear infinite}
 .sp-tag{font:700 13px/1.5 var(--body);letter-spacing:4px;text-align:center;text-transform:uppercase;color:#9fb3a5;animation:fadeDown .6s ease .5s both}
@@ -489,6 +492,6 @@ html.splash #splash{display:grid;place-items:center;position:fixed;inset:0;z-ind
 @keyframes spGlow{50%{filter:drop-shadow(0 0 60px rgba(31,209,63,.95))}}
 @keyframes spSweep{to{background-position:-20% 0}}
 @keyframes spFill{to{clip-path:inset(0 0 0 0 round 99px)}}
-@keyframes spDrive{to{left:100%}}
+@keyframes spDrive{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
 @media (max-width:640px){.sp-car{width:64px}.sp-in{gap:40px}.sp-tag{font-size:11px;letter-spacing:2.5px}}
