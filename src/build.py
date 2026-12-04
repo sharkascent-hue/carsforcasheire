@@ -62,7 +62,11 @@ def inner(html, start, end_marker='</section>'):
     return html
 
 
-def head(title, desc, extra=''):
+SITE = 'https://www.cashforcarseire.ie'
+PAGES = []  # filled by write(), used for sitemap.xml
+
+
+def head(title, desc, extra='', path='/'):
     return f'''<!doctype html>
 <html lang="en-IE">
 <head>
@@ -74,9 +78,13 @@ def head(title, desc, extra=''):
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IE">
+<meta property="og:site_name" content="Cash For Cars Eire">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="/og-image.jpg">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,7 +214,10 @@ SPLASH = '''<div id="splash" aria-hidden="true">
 
 
 def write(path, title, desc, body, extra_head=''):
-    html = (head(title, desc, extra_head) + SPRITE + '\n' + SPLASH + header() +
+    url = '/' if path == '.' else '/' + path.strip('/') + '/'
+    if 'noindex' not in extra_head:
+        PAGES.append(url)
+    html = (head(title, desc, extra_head, url) + SPRITE + '\n' + SPLASH + header() +
             '\n<main id="top">\n' + body + '\n' + links_to_pages(CTA) + '</main>\n\n' + footer() +
             '\n' + links_to_pages(MBAR) + '\n<script src="/assets/site.js?v=' + JS_V + '"></script>\n</body>\n</html>\n')
     d = os.path.join(OUT, path)
@@ -220,7 +231,10 @@ LD = {
     "@type": "AutomotiveBusiness",
     "name": NAME,
     "description": "We buy cars, vans and 4x4s for cash across the Republic of Ireland, in any condition, with free collection in all 26 counties.",
-    "image": "/og-image.jpg",
+    "image": SITE + "/og-image.jpg",
+    "url": SITE + "/",
+    "email": "cashforcarseire@gmail.com",
+    "logo": SITE + "/logo.png",
     "areaServed": {"@type": "Country", "name": "Ireland"},
     "openingHours": "Mo-Su 08:00-20:00",
 }
@@ -466,4 +480,9 @@ write('404', 'Page not found | Cash For Cars Eire', 'Page not found.',
       '<meta name="robots" content="noindex">\n')
 import shutil
 shutil.copy(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html'))  # Vercel / Cloudflare Pages 404
+with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in PAGES) + '</urlset>\n')
+with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+    f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print('built', [p for p, _ in NAV] + ['/', '/get-a-quote/', '/privacy/', '/404/'])

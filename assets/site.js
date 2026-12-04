@@ -3,9 +3,9 @@
 const CONFIG = {
   phone: "",          // as you want it shown, e.g. "087 123 4567"
   whatsapp: "",       // country code, no plus or spaces, e.g. "353871234567"
-  email: "",          // e.g. "info@yourdomain.ie"
+  email: "cashforcarseire@gmail.com",
   // Web3Forms access key: quote requests are emailed to the address it was created for
-  web3formsKey: ""
+  web3formsKey: "bc474ed7-a7fa-41c9-8bbc-49faa8841c36"
 };
 /* ==================================================== */
 
