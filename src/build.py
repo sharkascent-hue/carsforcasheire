@@ -82,6 +82,7 @@ def head(title, desc, extra=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+<script>try{{if(!sessionStorage.getItem('cfce-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('splash','lock');sessionStorage.setItem('cfce-intro','1')}}}}catch(e){{}}</script>
 {extra}</head>
 <body>
 '''
@@ -184,8 +185,21 @@ def strip_ids(html):
     return re.sub(r'(<section class="[^"]*") id="[^"]*"', r'\1', html)
 
 
+SPLASH = '''<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <div class="sp-logo"><img src="/logo.png" alt="" width="1000" height="246"></div>
+    <div class="sp-road">
+      <div class="sp-bar"></div>
+      <div class="sp-car"><svg viewBox="0 0 120 52"><path d="M3 38v-6c0-5 3-7 10-8l16-3c8-9 18-14 34-14h10c14 0 24 6 32 14l10 2c6 2 8 5 8 9v6z" fill="url(#gcar)" stroke="#eafbee" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 21c7-7 15-10 27-10h3v10zM72 11h4c11 0 19 4 26 10H72z" fill="url(#gglass)"/><g class="wheel"><circle cx="30" cy="40" r="9" fill="#0b130d" stroke="#eafbee" stroke-width="2.5"/><path d="M30 33v14M23 40h14" stroke="#1fd13f" stroke-width="2"/></g><g class="wheel"><circle cx="96" cy="40" r="9" fill="#0b130d" stroke="#eafbee" stroke-width="2.5"/><path d="M96 33v14M89 40h14" stroke="#1fd13f" stroke-width="2"/></g></svg></div>
+    </div>
+    <span class="sp-tag">Buying cars in all 26 counties</span>
+  </div>
+</div>
+'''
+
+
 def write(path, title, desc, body, extra_head=''):
-    html = (head(title, desc, extra_head) + SPRITE + '\n' + header() +
+    html = (head(title, desc, extra_head) + SPRITE + '\n' + SPLASH + header() +
             '\n<main id="top">\n' + body + '\n' + links_to_pages(CTA) + '</main>\n\n' + footer() +
             '\n' + links_to_pages(MBAR) + '\n<script src="/assets/site.js?v=' + JS_V + '"></script>\n</body>\n</html>\n')
     d = os.path.join(OUT, path)

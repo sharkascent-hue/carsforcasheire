@@ -15,6 +15,15 @@ const COUNTIES = ["Carlow","Cavan","Clare","Cork","Donegal","Dublin","Galway","K
   const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   $('#yr').textContent = new Date().getFullYear();
 
+  // Intro screen: remove it once it has lifted away, or straight away if tapped
+  const sp=$('#splash');
+  if(sp&&document.documentElement.classList.contains('splash')){
+    const done=()=>{document.documentElement.classList.remove('lock');sp.remove()};
+    sp.addEventListener('animationend',e=>{if(e.animationName==='splashOut')done()});
+    sp.addEventListener('click',()=>{sp.style.animation='splashOut .45s cubic-bezier(.7,0,.25,1) forwards'});
+    setTimeout(()=>{if(sp.isConnected)done()},4000);
+  }
+
   // Contact wiring: show call/WhatsApp/email only when filled in
   const show = sel => $$(sel).forEach(e=>e.hidden=false);
   const tel = CONFIG.phone.replace(/[^\d+]/g,'');
