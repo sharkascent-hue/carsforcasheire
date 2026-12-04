@@ -1,0 +1,103 @@
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Car buyers across the Republic of Ireland</span>
+      <h1>Sell your car <em>for cash, today.</em></h1>
+      <p class="lead">Spotless or tired, NCT or no NCT, we'll give you a fair price for it. Tell us about your car, get a quote, and we'll collect it free from your home or work anywhere in the Republic of Ireland.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#quote">Get my free valuation <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost js-call" href="#quote" hidden><svg><use href="#i-phone"/></svg><span class="js-phone-text">Call us</span></a>
+        <a class="btn ghost js-noc" href="#how">How it works</a>
+      </div>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg>Free, no-obligation quote</li>
+        <li><svg><use href="#i-check"/></svg>Free collection, all 26 counties</li>
+        <li><svg><use href="#i-check"/></svg>Paid before your car leaves</li>
+        <li><svg><use href="#i-check"/></svg>Any make, age or condition</li>
+      </ul>
+      <svg class="hero-art" viewBox="0 0 560 190" aria-hidden="true">
+        <line class="road" x1="0" y1="174" x2="560" y2="174" stroke="#2c4433" stroke-width="4" stroke-dasharray="22 18"/>
+        <g class="speed" stroke="#1fd13f" stroke-width="5" stroke-linecap="round"><path d="M4 92h44"/><path d="M0 116h30"/><path d="M14 140h22"/></g>
+        <g transform="translate(52 18)">
+          <path d="M8 118c0-20 9-27 40-33l66-10c30-33 66-51 122-51h44c50 0 86 22 114 52l46 9c26 6 34 18 34 34v10c0 7-5 11-12 11H20c-7 0-12-4-12-11z" fill="url(#gcar)" stroke="#eafbee" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M136 76c24-25 52-37 98-37h14v37z" fill="url(#gglass)"/>
+          <path d="M262 39h18c40 0 68 14 92 37H262z" fill="url(#gglass)"/>
+          <path d="M40 100h390" stroke="#eafbee" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+          <path d="M440 100h28" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/>
+          <path d="M12 104h20" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <g class="wheel"><circle cx="112" cy="140" r="31" fill="#0b130d" stroke="#eafbee" stroke-width="6"/><circle cx="112" cy="140" r="12" fill="none" stroke="#1fd13f" stroke-width="5"/><path d="M112 114v52M86 140h52" stroke="#eafbee" stroke-width="4"/></g>
+          <g class="wheel"><circle cx="372" cy="140" r="31" fill="#0b130d" stroke="#eafbee" stroke-width="6"/><circle cx="372" cy="140" r="12" fill="none" stroke="#1fd13f" stroke-width="5"/><path d="M372 114v52M346 140h52" stroke="#eafbee" stroke-width="4"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="quote" id="quote">
+      <div class="quote-head">
+        <h2>Free car valuation</h2>
+        <p>Takes about 60 seconds. No obligation, no hard sell.</p>
+        <div class="steps-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <form id="qform" novalidate>
+        <div class="pane on" data-step="1">
+          <span class="lbl" id="typeLbl">What are you selling?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="typeLbl">
+            <label class="chip"><input type="radio" name="type" value="Car" checked><span><svg><use href="#i-car"/></svg>Car</span></label>
+            <label class="chip"><input type="radio" name="type" value="Van / commercial"><span><svg><use href="#i-van"/></svg>Van</span></label>
+            <label class="chip"><input type="radio" name="type" value="4x4 / SUV"><span><svg><use href="#i-suv"/></svg>4x4 / SUV</span></label>
+          </div>
+          <div class="field"><label for="reg">Registration <span class="opt">(optional, speeds things up)</span></label><input id="reg" name="reg" class="reg" placeholder="e.g. 191-D-12345" autocomplete="off" autocapitalize="characters"></div>
+          <div class="grid2">
+            <div class="field"><label for="make">Make</label><input id="make" name="make" placeholder="e.g. Toyota, VW" autocomplete="off" required><div class="err">Please tell us the make</div></div>
+            <div class="field"><label for="model">Model</label><input id="model" name="model" placeholder="e.g. Corolla, Golf" autocomplete="off"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="year">Year</label><select id="year" name="year" required><option value="">Select year</option></select><div class="err">Please pick a year</div></div>
+            <div class="field"><label for="km">Mileage</label><input id="km" name="mileage" inputmode="numeric" placeholder="e.g. 150,000 km" autocomplete="off"></div>
+          </div>
+          <div class="form-nav"><button type="button" class="btn" data-next>Next: condition <svg><use href="#i-arrow"/></svg></button></div>
+        </div>
+
+        <div class="pane" data-step="2">
+          <div class="field"><label for="cond">Overall condition</label>
+            <select id="cond" name="condition" required>
+              <option value="">Select condition</option>
+              <option>Excellent, nothing to do</option>
+              <option>Good, normal wear</option>
+              <option>Fair, needs a little work</option>
+              <option>Poor, faults or damage</option>
+              <option>Not running</option>
+              <option>Not sure</option>
+            </select><div class="err">Please pick one</div></div>
+          <div class="grid2">
+            <div class="field"><label for="fuel">Fuel</label><select id="fuel" name="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other</option></select></div>
+            <div class="field"><label for="gear">Gearbox</label><select id="gear" name="gearbox"><option>Manual</option><option>Automatic</option></select></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="nct">NCT</label><select id="nct" name="nct"><option>In date</option><option>Expired</option><option>Failed</option><option>Not sure</option></select></div>
+            <div class="field"><label for="finance">Outstanding finance?</label><select id="finance" name="finance"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+          </div>
+          <div class="field"><label for="service">Service history</label><select id="service" name="service"><option>Full</option><option>Part</option><option>None</option><option>Not sure</option></select></div>
+          <div class="field"><label for="notes">Anything else? <span class="opt">(optional)</span></label><textarea id="notes" name="notes" placeholder="Faults, damage, number of owners, the price you have in mind…"></textarea></div>
+          <div class="form-nav"><button type="button" class="btn ghost back" data-back aria-label="Back">Back</button><button type="button" class="btn" data-next>Next: your details <svg><use href="#i-arrow"/></svg></button></div>
+        </div>
+
+        <div class="pane" data-step="3">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err">Please add your name</div></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…" required><div class="err">Please add your phone number</div></div>
+          <div class="grid2">
+            <div class="field"><label for="county">County</label><select id="county" name="county" required><option value="">Select county</option></select><div class="err">Please pick a county</div></div>
+            <div class="field"><label for="pc">Town or Eircode</label><input id="pc" name="town" autocomplete="postal-code" placeholder="e.g. Naas or D02 X285"></div>
+          </div>
+          <div class="form-nav"><button type="button" class="btn ghost back" data-back aria-label="Back">Back</button><button type="submit" class="btn">Get my quote</button></div>
+          <p class="fine">We only use your details to value your car. No spam, ever. <a href="/privacy/">Privacy policy</a></p>
+        </div>
+
+        <div class="pane done" data-step="4" role="status">
+          <div class="tick"><svg><use href="#i-check"/></svg></div>
+          <h3>Thanks, we've got it</h3>
+          <p id="doneMsg">We'll be in touch shortly with your valuation.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
