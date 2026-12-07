@@ -512,3 +512,16 @@ html.hold .wa-fab,html.hold .wa-fab::before{animation-play-state:paused!importan
   .wa-fab span{display:none}
 }
 .ccard a.big.js-mail{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+
+/* ===== Social links ===== */
+.social{display:flex;gap:12px;margin-top:22px}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(31,209,63,.35);color:#fff;transition:background .2s,color .2s,transform .2s}
+.social a:hover{background:var(--acc);color:var(--on-acc);transform:translateY(-2px)}
+.social svg{width:22px;height:22px}
+.ccard .social a{background:var(--navy);border-color:transparent;color:var(--acc)}
+.ccard .social a:hover{background:var(--acc);color:var(--on-acc)}
+.contact-grid .follow{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center}
+.contact-grid .follow .ic{margin:0;grid-row:span 2}
+.contact-grid .follow p{margin:4px 0 0}
+.contact-grid .follow .social{grid-row:1/3;grid-column:3;margin:0}
+@media (max-width:640px){.contact-grid .follow{grid-template-columns:auto 1fr}.contact-grid .follow .social{grid-row:auto;grid-column:1/-1;margin-top:18px}}

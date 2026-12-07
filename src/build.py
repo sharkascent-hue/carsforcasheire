@@ -41,6 +41,13 @@ NAV = [
 ]
 
 NAME = 'Cash For Cars Eire'
+SOCIAL = [
+    ('https://www.instagram.com/cashforcarseire/', 'i-ig', 'Instagram'),
+    ('https://www.tiktok.com/@cashforcarseire', 'i-tt', 'TikTok'),
+    ('https://www.facebook.com/profile.php?id=61597327439697', 'i-fb', 'Facebook'),
+]
+SOCIAL_ICONS = '<div class="social">' + ''.join(
+    f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}"><svg aria-hidden="true"><use href="#{i}"/></svg></a>' for u, i, n in SOCIAL) + '</div>'
 LOGO = '<img src="/logo.png" alt="Cash For Cars Eire, we buy cars in Ireland" width="1000" height="246"'
 
 SPRITE = part('sprite')
@@ -137,6 +144,7 @@ def footer():
     <div>
       <div class="f-logo">{LOGO} loading="lazy"></div>
       <p>Car buyers paying fair prices for cars, vans and 4x4s in any condition, with free collection anywhere in the Republic of Ireland.</p>
+      {SOCIAL_ICONS}
     </div>
     <div>
       <h3>Explore</h3>
@@ -241,6 +249,7 @@ LD = {
     "url": SITE + "/",
     "email": "cashforcarseire@gmail.com",
     "telephone": "+353851330436",
+    "sameAs": [u for u, _, _ in SOCIAL],
     "logo": SITE + "/logo.png",
     "areaServed": {"@type": "Country", "name": "Ireland"},
     "openingHours": "Mo-Su 08:00-20:00",
@@ -457,6 +466,7 @@ contact = (page_hero('Contact us', 'Get in touch',
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-clock"/></svg></div><h3>Opening hours</h3><p>Monday to Sunday</p><span class="big">8am to 8pm</span></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Where we cover</h3><p>All 26 counties, with free collection.</p><a class="big" href="/areas/">Areas we cover</a></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-euro"/></svg></div><h3>Free quote</h3><p>Fill in our 60-second form and we'll call you back.</p><a class="big" href="/get-a-quote/">Get a quote</a></div>
+      <div class="ccard reveal follow"><div class="ic"><svg><use href="#i-ig"/></svg></div><h3>Follow us</h3><p>See the cars we buy on Instagram, TikTok and Facebook.</p>''' + SOCIAL_ICONS + '''</div>
     </div>
   </div>
 </section>

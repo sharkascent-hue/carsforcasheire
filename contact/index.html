@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=f3a8b8db">
+<link rel="stylesheet" href="/assets/style.css?v=b5d7bfd7">
 <script>/* Intro screen: once per visit. Waits for the logo (max 1.5s), then runs; the page animates in as it lifts. */
 try{if(!sessionStorage.getItem('cfce-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 var H=document.documentElement,started=0;H.classList.add('splash','lock','hold');sessionStorage.setItem('cfce-intro','1');
@@ -49,6 +49,9 @@ setTimeout(function(){cfceGo()},1500)}}catch(e){}</script>
     <symbol id="i-euro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M17.5 6.6A6.5 6.5 0 0 0 7.2 12a6.5 6.5 0 0 0 10.3 5.4M4.5 10.5h8.5M4.5 13.5h7.5"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3M13.5 9.5l2 2"/></g></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1a7.3 7.3 0 0 1-4-1.3v6.4c0 3.4-2.6 5.8-5.9 5.8A5.8 5.8 0 0 1 5 15.2c0-3.6 3.2-6.3 6.9-5.7v3.3a2.6 2.6 0 0 0-3.6 2.4c0 1.5 1.2 2.6 2.6 2.6 1.6 0 2.6-1.1 2.6-2.8V3z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></symbol>
     <!-- vehicle line icons for the quote form -->
     <symbol id="i-car" viewBox="0 0 64 40"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 30v-6c0-3 2-4.5 6-5.2l8-1.3 6-8c1.500-2 3.500-3 6-3h10c3 0 5.500 1 7.500 3l7 8.300 4 1c2.500.7 3.500 2.200 3.500 4.700V30z"/><path d="M19 17.500h26M33 6.500v11"/><circle cx="17" cy="31" r="5" fill="#fff"/><circle cx="48" cy="31" r="5" fill="#fff"/></g></symbol>
     <symbol id="i-van" viewBox="0 0 64 40"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 30V9a4 4 0 0 1 4-4h32c2 0 3.500 1 4.500 2.500L52 18l6 2.500c1.500.6 2 1.800 2 3.500v6z"/><path d="M40 5v13h12M4 18h36"/><circle cx="17" cy="31" r="5" fill="#fff"/><circle cx="48" cy="31" r="5" fill="#fff"/></g></symbol>
@@ -117,6 +120,7 @@ setTimeout(function(){cfceGo()},1500)}}catch(e){}</script>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-clock"/></svg></div><h3>Opening hours</h3><p>Monday to Sunday</p><span class="big">8am to 8pm</span></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Where we cover</h3><p>All 26 counties, with free collection.</p><a class="big" href="/areas/">Areas we cover</a></div>
       <div class="ccard reveal"><div class="ic"><svg><use href="#i-euro"/></svg></div><h3>Free quote</h3><p>Fill in our 60-second form and we'll call you back.</p><a class="big" href="/get-a-quote/">Get a quote</a></div>
+      <div class="ccard reveal follow"><div class="ic"><svg><use href="#i-ig"/></svg></div><h3>Follow us</h3><p>See the cars we buy on Instagram, TikTok and Facebook.</p><div class="social"><a href="https://www.instagram.com/cashforcarseire/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@cashforcarseire" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597327439697" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></div></div>
     </div>
   </div>
 </section>
@@ -142,6 +146,7 @@ setTimeout(function(){cfceGo()},1500)}}catch(e){}</script>
     <div>
       <div class="f-logo"><img src="/logo.png" alt="Cash For Cars Eire, we buy cars in Ireland" width="1000" height="246" loading="lazy"></div>
       <p>Car buyers paying fair prices for cars, vans and 4x4s in any condition, with free collection anywhere in the Republic of Ireland.</p>
+      <div class="social"><a href="https://www.instagram.com/cashforcarseire/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@cashforcarseire" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597327439697" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></div>
     </div>
     <div>
       <h3>Explore</h3>
