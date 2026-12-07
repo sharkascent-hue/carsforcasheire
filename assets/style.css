@@ -498,3 +498,17 @@ html.hold header *,html.hold header *::after,html.hold main *,html.hold main *::
 /* AlmLab credit: its own centred row under the copyright, same size on every AlmLab site */
 .f-bottom .wrap .credit{flex-basis:100%;width:100%;justify-content:center;align-self:center;opacity:1}
 .f-bottom .wrap .credit img{height:52px}
+
+/* ===== Floating WhatsApp button ===== */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;height:62px;padding:0 22px 0 16px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font:700 16px/1 var(--body);box-shadow:0 12px 30px -8px rgba(0,0,0,.55),0 0 0 4px rgba(37,211,102,.22);transition:transform .2s,box-shadow .2s;animation:fabIn .6s cubic-bezier(.2,.9,.3,1.3) calc(var(--intro) + 1.6s) both}
+.wa-fab svg{width:32px;height:32px;flex:none}
+.wa-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px -8px rgba(0,0,0,.6),0 0 0 6px rgba(37,211,102,.25)}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:fabPulse 2.6s ease-out calc(var(--intro) + 3s) infinite}
+@keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.6)}}
+@keyframes fabPulse{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+html.hold .wa-fab,html.hold .wa-fab::before{animation-play-state:paused!important}
+@media (max-width:640px){
+  .wa-fab{right:14px;bottom:92px;width:60px;height:60px;padding:0;justify-content:center}
+  .wa-fab span{display:none}
+}
+.ccard a.big.js-mail{font:700 19px/1.3 var(--body);text-transform:none;letter-spacing:0;overflow-wrap:anywhere}

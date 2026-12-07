@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=2a3ca774">
+<link rel="stylesheet" href="/assets/style.css?v=f3a8b8db">
 <script>/* Intro screen: once per visit. Waits for the logo (max 1.5s), then runs; the page animates in as it lifts. */
 try{if(!sessionStorage.getItem('cfce-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 var H=document.documentElement,started=0;H.classList.add('splash','lock','hold');sessionStorage.setItem('cfce-intro','1');
@@ -179,6 +179,9 @@ setTimeout(function(){cfceGo()},1500)}}catch(e){}</script>
   <a class="btn ghost" href="/get-a-quote/">Free quote</a>
 </div>
 
-<script src="/assets/site.js?v=1ea8f845"></script>
+<a class="wa-fab" id="waFab" href="/contact/" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" hidden>
+  <svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp us</span>
+</a>
+<script src="/assets/site.js?v=4d69b744"></script>
 </body>
 </html>

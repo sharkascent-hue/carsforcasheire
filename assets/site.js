@@ -1,8 +1,9 @@
 /* ===== Business contact details: fill these in =====
    Anything left blank is simply hidden on the site. */
 const CONFIG = {
-  phone: "",          // as you want it shown, e.g. "087 123 4567"
-  whatsapp: "",       // country code, no plus or spaces, e.g. "353871234567"
+  phone: "085 133 0436",
+  tel: "+353851330436",       // the number call buttons dial
+  whatsapp: "353851330436",
   email: "cashforcarseire@gmail.com",
   // Web3Forms access key: quote requests are emailed to the address it was created for
   web3formsKey: "bc474ed7-a7fa-41c9-8bbc-49faa8841c36"
@@ -21,7 +22,7 @@ const COUNTIES = ["Carlow","Cavan","Clare","Cork","Donegal","Dublin","Galway","K
 
   // Contact wiring: show call/WhatsApp/email only when filled in
   const show = sel => $$(sel).forEach(e=>e.hidden=false);
-  const tel = CONFIG.phone.replace(/[^\d+]/g,'');
+  const tel = CONFIG.tel || CONFIG.phone.replace(/[^\d+]/g,'');
   if (tel){
     $$('.js-call').forEach(a=>{a.hidden=false;a.href='tel:'+tel});
     $$('.js-noc').forEach(a=>a.hidden=true);
@@ -33,6 +34,7 @@ const COUNTIES = ["Carlow","Cavan","Clare","Cork","Donegal","Dublin","Galway","K
   if (CONFIG.whatsapp){
     $$('.js-wa, .js-wa-plain').forEach(a=>{a.hidden=false;a.href='https://wa.me/'+CONFIG.whatsapp;a.target='_blank';a.rel='noopener'});
     show('.js-wa-li, .js-wa-card');
+    const fab=$('#waFab'); if(fab){fab.hidden=false;fab.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hi, I\'d like a quote for my car.')}
   }
   if (tel||CONFIG.whatsapp) show('.js-talk');
   if (CONFIG.email){

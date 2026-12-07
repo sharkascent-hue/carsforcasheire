@@ -213,13 +213,19 @@ SPLASH = '''<div id="splash" aria-hidden="true">
 '''
 
 
+WA_FAB = '''
+<a class="wa-fab" id="waFab" href="/contact/" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" hidden>
+  <svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp us</span>
+</a>'''
+
+
 def write(path, title, desc, body, extra_head=''):
     url = '/' if path == '.' else '/' + path.strip('/') + '/'
     if 'noindex' not in extra_head:
         PAGES.append(url)
     html = (head(title, desc, extra_head, url) + SPRITE + '\n' + SPLASH + header() +
             '\n<main id="top">\n' + body + '\n' + links_to_pages(CTA) + '</main>\n\n' + footer() +
-            '\n' + links_to_pages(MBAR) + '\n<script src="/assets/site.js?v=' + JS_V + '"></script>\n</body>\n</html>\n')
+            '\n' + links_to_pages(MBAR) + WA_FAB + '\n<script src="/assets/site.js?v=' + JS_V + '"></script>\n</body>\n</html>\n')
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w') as f:
@@ -234,6 +240,7 @@ LD = {
     "image": SITE + "/og-image.jpg",
     "url": SITE + "/",
     "email": "cashforcarseire@gmail.com",
+    "telephone": "+353851330436",
     "logo": SITE + "/logo.png",
     "areaServed": {"@type": "Country", "name": "Ireland"},
     "openingHours": "Mo-Su 08:00-20:00",
